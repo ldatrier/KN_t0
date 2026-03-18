@@ -146,8 +146,8 @@ def like_single(args):
         index = time_index[x] + t0
         xtestb = np.array([[index[y],mej_b,vej_b,Xlan_b] for y,t in enumerate(index)])
         xtestr = np.array([[index[y],mej,vej,Xlan] for y,t in enumerate(index)])
-        ypredblue,   = GPs[x].predict(y_training[x],xtestb,return_var=True)
-        ypredred,   = GPs[x].predict(y_training[x],xtestr,return_var=True)
+        ypredblue, sigb  = GPs[x].predict(y_training[x],xtestb,return_var=True)
+        ypredred,  sigr = GPs[x].predict(y_training[x],xtestr,return_var=True)
         kn =  -2.5*np.log10(10**(-ypredblue*0.4) + 10**(-ypredred*0.4))
         KN_modeltest[x] = app_m(dl,kn)
         filter_sum_prob[x] = np.sum(norm.logpdf(KN_modeltest[x],loc=observations[x],scale=sig))
