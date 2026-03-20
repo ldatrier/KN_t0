@@ -138,7 +138,7 @@ for x in filters:
 
 
 def like_single(args):
-    #The likelihood function
+    #The log-likelihood function
     t0, dl, mej, vej, Xlan, mej_b, vej_b, Xlan_b = args
     filter_sum_prob = {}
     KN_modeltest = {}
@@ -228,7 +228,7 @@ f.close()
 
 setup_logger(outdir=rpath, label=l, log_level='DEBUG')
 
-
+"""
 # Configure the normalising flow
 d = dict(lr=0.001,
          batch_size=500,
@@ -248,13 +248,13 @@ d = dict(lr=0.001,
 
 
 sampler = bilby.run_sampler(
-    KNmodelprob(), priors, sampler='nessai', outdir=rpath, label=l,
+    KNmodelprob(), priors, sampler='dynesty', outdir=rpath, label=l,
     save=True,
     nlive=2000,                # More live points for smoother posteriors
     acceptance_threshold=0.01, # Acceptance threshold
     analytic_priors=True,      # The priors can be sampled from directly
     rescale_parameters=True,   # Rescale to [-1, 1]
-    flow_config=d,             # Configure normalising flows
+    #flow_config=d,             # Configure normalising flows
     expansion_fraction=1.0,    # Expanded the learnt contours
     maximum_uninformed=2000,   # Maximum number of iterations without training flow
     training_frequency=None,   # Don't for the algorithm to train
@@ -275,6 +275,10 @@ sampler = bilby.run_sampler(
     plot=True,                 # General plots
     proposal_plots=True,       # Plots to aid with diagnosing problems
 )
+"""
+
+sampler = bilby.core.run_sampler(KNmodelprob(), priors, sampler='dynesty', outdir=rpath, nlive=250)
+
 print('Run complete')
 print(datetime.now())
 
